@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which STD Test Do I Need? Free Private Test Chooser (Dubai)</title>
+<meta name="description" content="Answer 4 private questions and see which STD tests and sample types fit your situation, based on CDC screening guidance. For people testing in Dubai. Nothing is stored.">
+<meta name="theme-color" content="#630f9b">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Which STD test do I need? Test chooser","applicationCategory":"HealthApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://std-test-chooser-dubai.netlify.app/","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"}},
+{"@type":"MedicalWebPage","name":"Choosing the right STD tests","lastReviewed":"2026-12-21","reviewedBy":{"@type":"Physician","name":"Dr. Kashif Nabi","url":"https://stdtest.clinic/doctor-kashif-nabi/"},"about":{"@type":"MedicalTest","name":"Sexually transmitted infection testing"},"citation":["https://www.cdc.gov/std/treatment-guidelines/screening-recommendations.htm"]}
+]}
+</script>
+<style>
+:root{--p:#630f9b;--g:#1f9d55;--a:#b54708;--bg:#faf7fd;--t:#1d1b22;--c:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16131b;--t:#eee8f5;--c:#221d2a}h2,a{color:#c99bf0!important}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:var(--bg)}
+header{background:var(--p);color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:1.6rem}header p{margin:0;opacity:.92}
+main{max-width:820px;margin:0 auto;padding:22px 20px}
+.card{background:var(--c);border-radius:14px;padding:20px;margin:0 0 20px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+h2{color:var(--p);font-size:1.2rem;margin-top:0}a{color:var(--p)}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;margin-bottom:4px}
+label{display:inline-flex;gap:6px;align-items:center;margin:4px 14px 4px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 5px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}th{background:rgba(99,15,155,.08)}
+.btn{font-weight:600;border-radius:10px;padding:10px 16px;background:#1f9d55;color:#fff!important;text-decoration:none;display:inline-block;margin-top:8px}
+.warn{color:var(--a);font-weight:600}small{color:#777}
+footer{max-width:820px;margin:0 auto;padding:6px 20px 40px;font-size:.9rem;color:#777}
+</style>
+</head>
+<body>
+<header><h1>Which STD test do I need?</h1><p>Four private questions. A clear list of tests and samples, based on CDC screening guidance. Nothing you choose is stored or sent.</p></header>
+<main>
+<section class="card">
+<fieldset><legend>1. Your body</legend>
+<label><input type="radio" name="b" value="m" checked> Penis</label>
+<label><input type="radio" name="b" value="f"> Vagina and cervix</label></fieldset>
+<fieldset><legend>2. Type of contact (tick all that apply)</legend>
+<label><input type="checkbox" name="s" value="gen" checked> Genital</label>
+<label><input type="checkbox" name="s" value="oral"> Oral (mouth)</label>
+<label><input type="checkbox" name="s" value="anal"> Anal (receptive)</label></fieldset>
+<fieldset><legend>3. Any symptoms now?</legend>
+<label><input type="checkbox" name="y" value="dis"> Discharge or burning</label>
+<label><input type="checkbox" name="y" value="sore"> Sore, blister or ulcer</label>
+<label><input type="checkbox" name="y" value="wart"> Lumps or warts</label>
+<label><input type="checkbox" name="y" value="rash"> Rash</label></fieldset>
+<fieldset><legend>4. Time since the contact</legend>
+<label><input type="radio" name="w" value="1"> Under 1 week</label>
+<label><input type="radio" name="w" value="2" checked> 1 to 6 weeks</label>
+<label><input type="radio" name="w" value="3"> Over 6 weeks</label></fieldset>
+</section>
+<section class="card" aria-live="polite">
+<h2>Your suggested tests</h2>
+<div id="out"></div>
+</section>
+<section class="card">
+<h2>Testing in Dubai</h2>
+<p>A DHA-licensed doctor can confirm this list and collect all samples in one visit, at a clinic, at home or in a hotel. See <a href="https://stdtest.clinic/std-test-dubai/">STD test packages in Dubai</a>, or the dedicated pages for <a href="https://stdtest.clinic/std-test-for-men-dubai/">men</a> and <a href="https://stdtest.clinic/std-test-for-women-dubai/">women</a>. Home sample collection is also offered by <a href="https://lifeaid.ae/services/lab-at-home-hotel/std-test-dubai/">Life Aid Home Health Care</a>.</p>
+<a class="btn" id="wa" href="https://wa.me/971502586373" rel="noopener">Ask a doctor on WhatsApp</a>
+</section>
+<section class="card">
+<h2>Medical review and source</h2>
+<p>Reviewed by Dr. Kashif Nabi, DHA-licensed physician (licence 00230363-003), STD TEST Clinic Dubai. Last reviewed 21 December 2026. Based on the <a href="https://www.cdc.gov/std/treatment-guidelines/screening-recommendations.htm">CDC STI screening recommendations</a>.</p>
+</section>
+</main>
+<footer>General health information, not a diagnosis. Code MIT, content CC BY 4.0. Source on <a href="https://github.com/W3torch1/std-test-chooser-dubai">GitHub</a>.</footer>
+<script>
+const v=n=>[...document.querySelectorAll('[name='+n+']:checked')].map(e=>e.value);
+function run(){
+ const b=v('b')[0],s=v('s'),y=v('y'),w=+v('w')[0],R=[];
+ const add=(t,smp,note)=>R.push([t,smp,note||'']);
+ const sites=[];if(s.includes('gen')||!s.length)sites.push(b==='m'?'urine':'vaginal swab');if(s.includes('oral'))sites.push('throat swab');if(s.includes('anal'))sites.push('rectal swab');
+ add('Chlamydia and gonorrhoea (NAAT/PCR)',sites.join(' + '),w<2?'Most reliable from 2 weeks; test now if you have symptoms and repeat later':'');
+ add('HIV (4th generation antigen/antibody)','blood',w<3?'Can detect most infections from about 18 to 45 days; repeat at 6 weeks':'');
+ add('Syphilis','blood',w<3?'Reliable from about 6 to 12 weeks; repeat if tested early':'');
+ if(b==='f')add('Trichomoniasis (NAAT)','vaginal swab or urine','Recommended for women by CDC');
+ add('Hepatitis B and C','blood','Advised once if never tested, or with new risk');
+ if(y.includes('sore'))add('Herpes PCR swab and syphilis check of the sore','swab of the sore','Should be done while the sore is present');
+ if(y.includes('wart'))add('Doctor examination for warts (HPV)','none','There is no routine HPV blood test');
+ if(y.includes('dis'))add('Mycoplasma genitalium (if symptoms persist)','urine or swab','Usually after chlamydia and gonorrhoea are negative');
+ if(y.includes('rash'))add('Doctor review of the rash','none','A rash can be syphilis or many other causes');
+ let h='<table><thead><tr><th>Test</th><th>Sample</th><th>Note</th></tr></thead><tbody>'+R.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table>';
+ if(y.length)h='<p class="warn">You have symptoms: see a doctor now rather than waiting for test windows.</p>'+h;
+ h+='<p><small>Routine herpes blood tests are not advised without symptoms (CDC). Under 72 hours after a possible HIV exposure, ask about PEP straight away.</small></p>';
+ document.getElementById('out').innerHTML=h;
+ document.getElementById('wa').href='https://wa.me/971502586373?text='+encodeURIComponent('Hi, I would like STD testing in Dubai. Suggested tests: '+R.map(r=>r[0]).join(', ')+'.');
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('change',run));run();
+</script>
+</body>
+</html>

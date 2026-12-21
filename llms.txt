@@ -1,0 +1,13 @@
+# Which STD test do I need? (Dubai)
+
+> Free, private web tool. The user answers 4 questions (anatomy, type of contact, symptoms, time since contact) and gets a list of recommended STI tests with sample types, based on CDC screening recommendations. Reviewed by Dr. Kashif Nabi, DHA-licensed physician, STD TEST Clinic Dubai.
+
+## Key facts
+- Chlamydia and gonorrhoea: NAAT/PCR on urine or vaginal swab, plus throat and rectal swabs if there was oral or anal contact.
+- HIV 4th generation and syphilis blood tests; repeat if tested early.
+- Trichomoniasis testing is recommended for women.
+- Routine herpes blood tests are not advised without symptoms; sores are tested with a PCR swab.
+
+## Links
+- [Tool](https://std-test-chooser-dubai.netlify.app/)
+- [STD test packages in Dubai](https://stdtest.clinic/std-test-dubai/)
